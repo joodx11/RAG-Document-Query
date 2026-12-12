@@ -2,6 +2,8 @@
 
 A full-stack application that allows users to upload documents and query them using Retrieval-Augmented Generation (RAG) with OpenAI's API.
 
+![RAG Document System interface](docs/screenshot.png)
+
 ## Features
 
 - **Document Management**: Upload, view, and delete documents (TXT, PDF, DOCX)
