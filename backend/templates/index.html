@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Document Query System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-book-open brand-logo" aria-hidden="true"></i>
+                <div class="brand-text">
+                    <div class="brand-title">RAG Document System</div>
+                    <div class="brand-subtitle">AI-powered document Q&amp;A</div>
+                </div>
+            </div>
+            <div class="nav-actions">
+                <div id="userSection" class="user-section" style="display:none;">
+                    <span class="user-welcome">Welcome, <strong id="currentUsername"></strong></span>
+                    <button id="logoutBtn" class="btn-danger">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+                <div id="authSection" class="auth-section">
+                    <button id="openLogin" class="btn-primary">
+                        <i class="fas fa-user"></i> Log In
+                    </button>
+                    <button id="openRegister" class="btn-success">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Application Container -->
+    <div class="app-container">
+        <!-- Left Column: Knowledge Base/Input -->
+        <div class="left-column">
+            <!-- Document Upload Card -->
+            <div class="upload-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> Upload Documents</h3>
+                    <p>Drag & drop files or click to browse</p>
+                </div>
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <div class="upload-text">
+                        <p class="upload-main-text">Drop files here</p>
+                        <p class="upload-sub-text">or click to browse</p>
+                    </div>
+                    <input type="file" id="fileInput" accept=".txt,.pdf,.docx" style="display: none;" multiple>
+                </div>
+                <div class="upload-info">
+                    <span class="file-types">Supported: TXT, PDF, DOCX</span>
+                    <span class="file-size">Max 16MB per file</span>
+                            </div>
+                <button class="btn-primary btn-upload" id="uploadBtn" disabled>
+                    <i class="fas fa-upload"></i> Upload Files
+                </button>
+                <div class="upload-progress" id="uploadProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div id="uploadProgressBar" class="progress-fill"></div>
+                        </div>
+                    <span class="progress-text" id="progressText">0%</span>
+                            </div>
+                        </div>
+
+            <!-- Document List Card -->
+            <div class="documents-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-folder-open"></i> Document Library</h3>
+                    <div class="search-container">
+                        <input type="text" id="documentsSearch" class="search-input" placeholder="Search documents...">
+                        <i class="fas fa-search search-icon"></i>
+                            </div>
+                        </div>
+                <div class="documents-stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="metricDocs">0</span>
+                        <span class="stat-label">Documents</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="metricChunks">0</span>
+                        <span class="stat-label">Chunks</span>
+                    </div>
+                                </div>
+                <div class="documents-list" id="documentsList">
+                    <div class="loading-state">
+                        <div class="loading-spinner"></div>
+                        <p>Loading documents...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+        <!-- Right Column: Interaction/Output -->
+        <div class="right-column">
+            <!-- Query Input Section -->
+            <div class="query-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-search"></i> Ask RAG</h2>
+                    <p>Query your document knowledge base</p>
+                </div>
+                <div class="query-input-container">
+                    <textarea 
+                        id="queryInput" 
+                        class="query-input" 
+                        placeholder="Enter your question here... (e.g., 'What are the main safety protocols mentioned in the documents?')"
+                        rows="4"
+                    ></textarea>
+                    <button class="btn-primary btn-ask" id="queryBtn">
+                        <i class="fas fa-paper-plane"></i> Ask RAG
+                    </button>
+                            </div>
+                        </div>
+
+            <!-- Response Section -->
+            <div class="response-card" id="responseCard" style="display: none;">
+                <div class="response-header">
+                    <h3><i class="fas fa-brain"></i> AI Response</h3>
+                    <div class="response-actions">
+                        <button class="btn-secondary btn-copy" id="copyAnswerBtn">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                            </div>
+                        </div>
+                <div class="response-content">
+                    <div class="answer-section" id="answerBox">
+                        <!-- Answer will be displayed here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sources Section -->
+            <div class="sources-card" id="sourcesCard" style="display: none;">
+                <div class="card-header">
+                    <h3><i class="fas fa-quote-left"></i> Source Citations</h3>
+                    <p>References from your documents</p>
+                        </div>
+                <div class="sources-content" id="sourcesBox">
+                            <!-- Sources will be displayed here -->
+                        </div>
+                    </div>
+                    
+            <!-- Loading State -->
+            <div class="loading-card" id="loadingCard" style="display: none;">
+                <div class="loading-content">
+                    <div class="loading-animation">
+                        <div class="loading-dots">
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                            <div class="dot"></div>
+                        </div>
+                    </div>
+                    <h3>Processing your question...</h3>
+                    <p>Analyzing documents and generating response</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h3><i class="fas fa-right-to-bracket"></i> Sign In</h3>
+                    <button type="button" class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                    <div class="form-group">
+                            <label class="form-label">Username</label>
+                        <input type="text" id="loginUsername" class="form-input" placeholder="Enter your username" required>
+                        </div>
+                    <div class="form-group">
+                            <label class="form-label">Password</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required>
+                        </div>
+                    <div id="loginError" class="error-message" style="display:none;"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="ragApp.closeModal('loginModal')">Cancel</button>
+                <button type="button" id="loginSubmit" class="btn-primary">Log In</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                <h3><i class="fas fa-user-plus"></i> Create Account</h3>
+                    <button type="button" class="modal-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm">
+                    <div class="form-group">
+                            <label class="form-label">Username</label>
+                        <input type="text" id="registerUsername" class="form-input" placeholder="Choose a username" required>
+                        </div>
+                    <div class="form-group">
+                            <label class="form-label">Email (optional)</label>
+                        <input type="email" id="registerEmail" class="form-input" placeholder="your.email@example.com">
+                        </div>
+                    <div class="form-group">
+                            <label class="form-label">Password</label>
+                        <input type="password" id="registerPassword" class="form-input" placeholder="At least 6 characters" required>
+                        </div>
+                    <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                        <input type="password" id="registerPasswordConfirm" class="form-input" placeholder="Re-enter password" required>
+                        </div>
+                    <div id="registerError" class="error-message" style="display:none;"></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                <button type="button" class="btn-secondary" onclick="ragApp.closeModal('registerModal')">Cancel</button>
+                <button type="button" id="registerSubmit" class="btn-success">Create Account</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer">
+        <div class="toast" id="notificationToast">
+            <div class="toast-content">
+                <div class="toast-icon">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="toast-body">
+                    <div class="toast-title">Notification</div>
+                    <div class="toast-message" id="toastMessage"></div>
+                </div>
+                <button class="toast-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="static/js/app.js"></script>
+</body>
+</html>

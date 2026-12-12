@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Secrets
+.env
+backend/.env
+
+# Runtime data (user uploads, vector store, databases)
+uploads/
+backend/uploads/
+chroma_db/
+backend/chroma_db/
+data/
+backend/data/
+*.db
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
