@@ -2,6 +2,10 @@
 
 A full-stack application that allows users to upload documents and query them using Retrieval-Augmented Generation (RAG) with OpenAI's API.
 
+> **About this project**
+> I built this as my own version of a document Q&A system, based on what I learned during my co-op at Saudi Aramco.
+> The code here is my own. It contains no Saudi Aramco code, documents or data.
+
 ![RAG Document System interface](docs/screenshot.png)
 
 ## Features
@@ -12,7 +16,7 @@ A full-stack application that allows users to upload documents and query them us
 - **Modern UI**: Beautiful, responsive web interface with drag-and-drop file upload
 - **Real-time Processing**: Instant document processing and query responses
 - **Multi-user accounts**: Register and log in; each user's documents are kept separate
-- **Article-aware chunking**: Detects Article/Section/Chapter headings (including Arabic "المادة") and tags each chunk with article metadata; see [CHUNKING_SYSTEM.md](CHUNKING_SYSTEM.md)
+- **Article-aware chunking**: Detects Article/Section/Chapter headings (including Arabic "المادة") and tags each chunk with article metadata; see [CHUNKING_SYSTEM.md](docs/CHUNKING_SYSTEM.md)
 - **Arabic and English support**
 
 ## Technology Stack
@@ -35,23 +39,20 @@ A full-stack application that allows users to upload documents and query them us
 ```
 RAG-Document-Query/
 ├── backend/
-│   ├── app.py                 # Flask application
-│   ├── document_manager.py    # Document CRUD operations
-│   ├── vector_store.py        # ChromaDB integration
-│   ├── templates/
-│   │   └── index.html        # Main web interface
-│   └── static/
-│       ├── css/
-│       │   └── style.css     # Custom styles
-│       └── js/
-│           └── app.js        # Frontend JavaScript
-├── uploads/                  # Uploaded documents (created at runtime, git-ignored)
-├── chroma_db/               # ChromaDB storage (created at runtime, git-ignored)
-├── requirements.txt         # Python dependencies
-├── setup.py                # Setup script
-├── env.example             # Environment variables template
-├── .env                    # Environment variables (create from env.example)
-└── README.md               # This file
+│   ├── app.py                     # Flask app and API routes
+│   ├── vector_store.py            # Chunking, embeddings and ChromaDB search
+│   ├── document_manager.py        # Document storage
+│   ├── python_document_manager.py # File-based document metadata
+│   ├── python_user_manager.py     # User accounts
+│   ├── templates/index.html       # Web interface
+│   └── static/                    # CSS and JavaScript
+├── scripts/segment_pdf.py         # Split a PDF into article-based chunks
+├── tests/                         # Installation, chunking and end-to-end tests
+├── docs/                          # Installation guide, chunking design, screenshot
+├── requirements.txt
+├── env.example                    # Copy to .env and add your OpenAI key
+├── setup.py                       # Creates the venv and installs dependencies
+└── run.py                         # Starts the app
 ```
 
 ## Quick Start
@@ -98,7 +99,7 @@ cd backend
 python app.py
 ```
 
-The application will start on `http://localhost:5000`
+The application will start on `http://localhost:5001`
 
 ## Usage
 
@@ -168,7 +169,7 @@ cd backend
 python app.py
 
 # Test API endpoints
-curl http://localhost:5000/api/documents
+curl http://localhost:5001/api/documents
 ```
 
 ## Troubleshooting
@@ -189,7 +190,7 @@ curl http://localhost:5000/api/documents
 
 4. **Port Already in Use**
    - Change the port in `app.py` (line with `app.run()`)
-   - Or kill the process using port 5000
+   - Or kill the process using port 5001
 
 ### Logs
 

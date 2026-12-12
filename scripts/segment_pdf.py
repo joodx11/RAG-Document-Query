@@ -4,7 +4,7 @@ Segment a PDF into chunks where each chunk starts at an Article heading and
 ends immediately before the next Article.
 
 Usage:
-  venv\Scripts\python segment_pdf.py --pdf "path/to/file.pdf"
+  venv\Scripts\python scripts/segment_pdf.py --pdf "path/to/file.pdf"
 
 Output:
   Prints each chunk with a clear label: "Article N" followed by the content.

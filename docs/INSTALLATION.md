@@ -84,12 +84,7 @@ FLASK_DEBUG=True
 
 ### Step 5: Run the Application
 
-**Option 1: Using the run script (Windows)**
-```cmd
-run.bat
-```
-
-**Option 2: Manual activation**
+**Option 1: Manual activation**
 ```cmd
 # Activate virtual environment
 venv\Scripts\activate
@@ -101,14 +96,14 @@ cd backend
 python app.py
 ```
 
-**Option 3: Using the Python run script**
+**Option 2: Using the Python run script**
 ```cmd
 python run.py
 ```
 
 ### Step 6: Access the Application
 
-Open your web browser and go to: `http://localhost:5000`
+Open your web browser and go to: `http://localhost:5001`
 
 ## Troubleshooting
 
@@ -129,7 +124,7 @@ sudo pip install -r requirements.txt
 
 ### Port Already in Use
 
-If port 5000 is already in use:
+If port 5001 is already in use:
 1. Edit `backend/app.py`
 2. Change the port in the last line: `app.run(debug=True, host='0.0.0.0', port=5001)`
 
@@ -154,7 +149,7 @@ python -m venv venv
 ## File Structure After Setup
 
 ```
-RAG/
+RAG-Document-Query/
 ├── backend/
 │   ├── app.py
 │   ├── document_manager.py
@@ -173,7 +168,6 @@ RAG/
 ├── .env                 # Your environment variables
 ├── setup.py
 ├── run.py
-├── run.bat             # Windows batch file
 └── README.md
 ```
 
